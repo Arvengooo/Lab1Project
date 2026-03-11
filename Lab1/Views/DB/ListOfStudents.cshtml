@@ -1,0 +1,60 @@
+@model List<Lab1.Models.ViewModels.StudentVM>
+@{
+    ViewBag.Title = "Список студентов";
+}
+
+<h2>Список студентов</h2>
+
+<p>
+    <a asp-action="CreateStudent" class="btn btn-primary">Добавить нового студента</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="ListOfStudents" asp-route-sortOrder="@ViewBag.SurnameSortParam">
+                    Фамилия
+                    @if (ViewBag.CurrentSort == "surname_asc") { <span>&#9650;</span> }
+                    else if (ViewBag.CurrentSort == "surname_desc") { <span>&#9660;</span> }
+                </a>
+            </th>
+            <th>
+                <a asp-action="ListOfStudents" asp-route-sortOrder="@ViewBag.NameSortParam">
+                    Имя
+                    @if (ViewBag.CurrentSort == "name_asc") { <span>&#9650;</span> }
+                    else if (ViewBag.CurrentSort == "name_desc") { <span>&#9660;</span> }
+                </a>
+            </th>
+            <th>Отчество</th>
+            <th>Группа</th>
+            <th>
+                <a asp-action="ListOfStudents" asp-route-sortOrder="@ViewBag.DateSortParam">
+                    Дата рождения
+                    @if (ViewBag.CurrentSort == "date_asc") { <span>&#9650;</span> }
+                    else if (ViewBag.CurrentSort == "date_desc") { <span>&#9660;</span> }
+                </a>
+            </th>
+            <th>Пол</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Фамилия</td>
+                <td>@student.Имя</td>
+                <td>@student.Отчество</td>
+                <td>@student.НаименованиеГруппы</td>
+                <td>@student.Дата_рождения.ToString("dd.MM.yyyy")</td>
+                <td>@(student.Пол ? "Мужской" : "Женский")</td>
+                <td>
+                    <a asp-action="StudentInfo" asp-route-id="@student.ID_студента" class="btn btn-info btn-sm">Подробнее</a>
+                    <a asp-action="EditStudent" asp-route-id="@student.ID_студента" class="btn btn-warning btn-sm">Редактировать</a>
+                    <a asp-action="DeleteStudent" asp-route-id="@student.ID_студента" class="btn btn-danger btn-sm">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

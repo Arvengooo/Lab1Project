@@ -1,0 +1,67 @@
+@model Lab1.Models.ViewModels.StudentVM
+@{
+    ViewBag.Title = "Добавление студента";
+}
+
+<h2>Добавление нового студента</h2>
+
+<form asp-action="CreateStudent" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Фамилия" class="form-label"></label>
+            <input asp-for="Фамилия" class="form-control" />
+            <span asp-validation-for="Фамилия" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Имя" class="form-label"></label>
+            <input asp-for="Имя" class="form-control" />
+            <span asp-validation-for="Имя" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Отчество" class="form-label"></label>
+            <input asp-for="Отчество" class="form-control" />
+            <span asp-validation-for="Отчество" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Пол" class="form-label"></label>
+            <select asp-for="Пол" asp-items="ViewBag.Genders as SelectList" class="form-select">
+                <option value="">Укажите пол</option>
+            </select>
+            <span asp-validation-for="Пол" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Адрес_проживания" class="form-label"></label>
+            <input asp-for="Адрес_проживания" class="form-control" />
+            <span asp-validation-for="Адрес_проживания" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Дата_рождения" class="form-label"></label>
+            <input asp-for="Дата_рождения" type="date" class="form-control" />
+            <span asp-validation-for="Дата_рождения" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Уровень_владения_ИЯ" class="form-label"></label>
+            <input asp-for="Уровень_владения_ИЯ" class="form-control" />
+            <span asp-validation-for="Уровень_владения_ИЯ" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <input type="submit" value="Создать" class="btn btn-primary" />
+        </div>
+    </div>
+</form>
+
+<div>
+    <a asp-action="ListOfStudents" class="btn btn-secondary">Обратно к списку</a>
+</div>

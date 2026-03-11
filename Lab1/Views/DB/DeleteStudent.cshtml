@@ -1,0 +1,35 @@
+@model Lab1.Models.ViewModels.StudentVM
+@{
+    ViewBag.Title = "Удаление студента";
+}
+
+<h2>Удаление студента</h2>
+
+<h4 class="text-danger">Вы уверены, что хотите удалить этого студента?</h4>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Фамилия</dt>
+            <dd class="col-sm-8">@Model.Фамилия</dd>
+
+            <dt class="col-sm-4">Имя</dt>
+            <dd class="col-sm-8">@Model.Имя</dd>
+
+            <dt class="col-sm-4">Отчество</dt>
+            <dd class="col-sm-8">@Model.Отчество</dd>
+
+            <dt class="col-sm-4">Пол</dt>
+            <dd class="col-sm-8">@(Model.Пол ? "Мужской" : "Женский")</dd>
+
+            <dt class="col-sm-4">Дата рождения</dt>
+            <dd class="col-sm-8">@Model.Дата_рождения.ToString("dd.MM.yyyy")</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="DeleteStudent" asp-route-id="@Model.ID_студента" method="post" class="mt-3">
+    @Html.AntiForgeryToken()
+    <input type="submit" value="Удалить" class="btn btn-danger" />
+    <a asp-action="ListOfStudents" class="btn btn-secondary">Отмена</a>
+</form>
